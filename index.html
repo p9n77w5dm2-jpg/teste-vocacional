@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Bússola Vocacional</title>
 <style>
@@ -24,6 +26,13 @@
     --bf-e: #c2561e;
     --bf-a: #2f7f9e;
     --bf-n: #96503c;
+
+    --q-l: #3f63a8;
+    --q-n: #2e7d6b;
+    --q-v: #a8456b;
+    --q-p: #b0701c;
+    --ok: #2e7d4f;
+    --bad: #b5472f;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -45,6 +54,12 @@
       --bf-e: #f0a06e;
       --bf-a: #7fc3df;
       --bf-n: #d19a86;
+      --q-l: #9bb7e3;
+      --q-n: #7cc7b4;
+      --q-v: #e293b4;
+      --q-p: #e8b45e;
+      --ok: #7cc79a;
+      --bad: #e08363;
       color-scheme: dark;
     }
   }
@@ -67,6 +82,12 @@
     --bf-e: #f0a06e;
     --bf-a: #7fc3df;
     --bf-n: #d19a86;
+    --q-l: #9bb7e3;
+    --q-n: #7cc7b4;
+    --q-v: #e293b4;
+    --q-p: #e8b45e;
+    --ok: #7cc79a;
+    --bad: #e08363;
     color-scheme: dark;
   }
 
@@ -135,7 +156,7 @@
   .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
   .bar-label { width: 108px; font-size: 13px; color: var(--fg-muted); flex-shrink: 0; }
   .bar-track { flex: 1; min-width: 0; height: 14px; background: var(--border); border-radius: 99px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-fill { display: block; height: 100%; border-radius: 99px; }
   .bar-pct { width: 38px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--fg-muted); flex-shrink: 0; }
 
   .profile-card {
@@ -184,6 +205,42 @@
   .home-card .eyebrow { margin-bottom: 0.3rem; }
   .home-card h3 { font-size: 17px; margin: 0 0 0.35rem; }
   .home-card p { font-size: 14px; color: var(--fg-muted); line-height: 1.5; margin: 0; }
+
+  /* teste de raciocínio (Q.I) */
+  .iq-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 0.5rem; font-size: 13px; color: var(--fg-muted); }
+  .iq-timer { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--fg); padding: 0.15rem 0.6rem; border: 1px solid var(--border); border-radius: 99px; }
+  .iq-timer.low { color: var(--bad); border-color: var(--bad); }
+  .iq-area { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 0.6rem; }
+  .iq-prompt { font-size: 18px; line-height: 1.5; margin: 0 0 1.25rem; white-space: pre-line; }
+  .iq-grid { display: grid; grid-template-columns: repeat(3, 64px); gap: 6px; justify-content: center; margin: 0 0 1.25rem; }
+  .iq-grid span {
+    height: 64px; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 10px; font-size: 20px; line-height: 1.1; letter-spacing: 0.05em;
+  }
+  .iq-grid span.ask { border-style: dashed; border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .iq-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .iq-options button {
+    background: var(--bg); border: 1px solid var(--border); color: var(--fg);
+    padding: 0.75rem 0.6rem; font-size: 15px; line-height: 1.35; text-align: left; display: flex; gap: 8px; align-items: baseline;
+  }
+  .iq-options button .letter { font-size: 12px; font-weight: 700; color: var(--fg-muted); flex-shrink: 0; }
+  .iq-options button:hover { border-color: var(--accent); }
+  .iq-options button.chosen { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .iq-options button.chosen .letter { color: var(--accent-fg); }
+  .iq-options.sym button { justify-content: center; font-size: 20px; letter-spacing: 0.05em; }
+
+  .iq-score { font-family: "Space Grotesk", monospace; font-size: 42px; font-weight: 700; margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
+  .iq-band { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .iq-band div { text-align: center; }
+  .iq-band b { display: block; font-family: "Space Grotesk", sans-serif; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .iq-band small { font-size: 12px; color: var(--fg-muted); }
+  .iq-note { font-size: 13px; color: var(--fg-muted); line-height: 1.55; margin: 0.75rem 0 0; }
+  .iq-review { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+  .iq-review li { border-top: 1px solid var(--border); padding: 0.75rem 0; font-size: 13px; line-height: 1.5; color: var(--fg-muted); }
+  .iq-review li b { color: var(--fg); font-weight: 600; }
+  .iq-review .mark { font-weight: 700; margin-right: 6px; }
+  .iq-review .mark.ok { color: var(--ok); }
+  .iq-review .mark.bad { color: var(--bad); }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -205,6 +262,26 @@
         <h3>Teste de Personalidade</h3>
         <p>Mede cinco dimensões centrais da tua personalidade: Abertura, Conscienciosidade, Extroversão, Amabilidade e Estabilidade Emocional.</p>
       </button>
+      <button class="home-card" id="goto-iq-btn">
+        <p class="eyebrow">Raciocínio · Q.I indicativo</p>
+        <h3>Teste de Q.I</h3>
+        <p>30 perguntas de raciocínio lógico, numérico, verbal e de padrões, com 20 minutos. Mostra os teus pontos fortes por área e uma faixa de Q.I indicativa.</p>
+      </button>
+    </div>
+  </section>
+
+  <section id="intro-iq" class="intro" hidden>
+    <p class="eyebrow">Teste de raciocínio · Q.I indicativo</p>
+    <h1>Desafio de Raciocínio</h1>
+    <p>30 perguntas de escolha múltipla em quatro áreas — lógica, números, palavras e padrões — com dificuldade crescente. Tens 20 minutos.</p>
+    <ul>
+      <li>Escolhe um sítio calmo e faz o teste de uma só vez, sem calculadora nem pesquisa.</li>
+      <li>Se uma pergunta te prender, salta-a e volta mais tarde: só conta o que estiver respondido.</li>
+      <li>Quando o tempo acabar, o teste termina e mostra o resultado.</li>
+    </ul>
+    <button class="btn-primary" id="start-iq-btn">Começar o teste</button>
+    <div class="nav-row" style="justify-content:flex-start;">
+      <button class="btn-secondary" id="home-btn-iq">Voltar ao início</button>
     </div>
   </section>
 
@@ -259,6 +336,61 @@
       <button class="btn-secondary" id="back-btn">Voltar</button>
       <button class="btn-secondary" id="restart-btn-quiz">Recomeçar</button>
     </div>
+  </section>
+
+  <section id="quiz-iq" hidden>
+    <div class="iq-top">
+      <span id="iq-progress-text">Pergunta 1 de 30</span>
+      <span class="iq-timer" id="iq-timer" role="timer" aria-label="Tempo restante">20:00</span>
+    </div>
+    <div class="progress-rail"><div class="progress-fill" id="iq-progress-fill" style="width:0%"></div></div>
+    <div class="q-card" style="justify-content:flex-start;">
+      <p class="iq-area" id="iq-area"></p>
+      <p class="iq-prompt" id="iq-prompt"></p>
+      <div class="iq-grid" id="iq-grid" hidden></div>
+      <div class="iq-options" id="iq-options"></div>
+    </div>
+    <div class="nav-row" style="gap: 10px;">
+      <div style="display:flex; gap:10px;">
+        <button class="btn-secondary" id="iq-back-btn">Voltar</button>
+        <button class="btn-secondary" id="iq-skip-btn">Saltar</button>
+      </div>
+      <button class="btn-secondary" id="iq-finish-btn">Terminar</button>
+    </div>
+    <div class="nav-row" style="justify-content:flex-start; margin-top: 0.6rem;">
+      <button class="btn-secondary" id="iq-restart-btn">Recomeçar</button>
+    </div>
+  </section>
+
+  <section id="result-iq" hidden>
+    <div class="result-head">
+      <p class="eyebrow">O teu resultado de raciocínio</p>
+      <div class="iq-score" id="iq-score"></div>
+      <p style="color:var(--fg-muted); font-size:14px; margin:0;" id="iq-sub"></p>
+      <div class="iq-band">
+        <div><b id="iq-band-range"></b><small>Faixa de Q.I indicativa</small></div>
+        <div><b id="iq-band-level"></b><small>Nível</small></div>
+      </div>
+    </div>
+
+    <div class="chart-block">
+      <h2>Acertos por área</h2>
+      <div id="iq-bars"></div>
+      <p class="iq-note" id="iq-strength"></p>
+    </div>
+
+    <div class="chart-block">
+      <details class="tips-toggle" style="margin-top:0;">
+        <summary>Ver respostas e explicações</summary>
+        <ul class="iq-review" id="iq-review"></ul>
+      </details>
+    </div>
+
+    <div class="nav-row" style="justify-content:center; gap: 10px;">
+      <button class="btn-secondary" id="restart-btn-iq">Refazer o teste</button>
+      <button class="btn-secondary" id="home-btn-iqresult">Voltar ao início</button>
+    </div>
+    <footer-note>A faixa de Q.I é uma estimativa aproximada: este teste não foi aferido numa amostra da população e não substitui uma avaliação psicológica feita por um profissional.</footer-note>
   </section>
 
   <section id="result" hidden>
@@ -661,6 +793,47 @@
     ["N","Sinto-me facilmente sobrecarregado/a emocionalmente.",true]
   ];
 
+  var AREAS_IQ = {
+    logico:   { name: "Lógico",   label: "o raciocínio lógico",   color: "var(--q-l)", desc: "deduzir regras e tirar conclusões válidas" },
+    numerico: { name: "Numérico", label: "o raciocínio numérico", color: "var(--q-n)", desc: "encontrar padrões em números e fazer contas de cabeça" },
+    verbal:   { name: "Verbal",   label: "o raciocínio verbal",   color: "var(--q-v)", desc: "relacionar palavras e significados" },
+    padroes:  { name: "Padrões",  label: "a leitura de padrões",  color: "var(--q-p)", desc: "ver regras visuais em grelhas de símbolos" }
+  };
+  var IQ_TIME_SEC = 20 * 60;
+  // Cada item: { id, area, difficulty (1-3), prompt, grid (9 células ou []), options, answer (índice), explanation }
+  var QUESTIONS_IQ = [
+    {"id":"logico-1","area":"logico","difficulty":1,"prompt":"Qual é a letra que continua a sequência? A, C, E, G, ?","grid":[],"options":["H","I","J","K"],"answer":1,"explanation":"Cada letra avança duas posições no alfabeto (salta sempre uma letra)."},
+    {"id":"numerico-1","area":"numerico","difficulty":1,"prompt":"Qual é o número que continua a sequência?\n3, 7, 11, 15, ?","grid":[],"options":["17","18","19","21"],"answer":2,"explanation":"Cada termo soma 4 ao anterior: 15 + 4 = 19."},
+    {"id":"verbal-1","area":"verbal","difficulty":1,"prompt":"Pássaro está para ninho como abelha está para…","grid":[],"options":["mel","enxame","colmeia","flor"],"answer":2,"explanation":"A relação é animal e o abrigo que constrói: o pássaro vive no ninho, a abelha na colmeia."},
+    {"id":"padroes-1","area":"padroes","difficulty":1,"prompt":"Em cada linha, a seta muda sempre da mesma forma. Que seta substitui o \"?\"?","grid":["↑","→","↓","→","↓","←","↓","←","?"],"options":["←","↓","↑","→"],"answer":2,"explanation":"Em cada linha, a seta roda 90° no sentido dos ponteiros do relógio de uma célula para a seguinte."},
+    {"id":"logico-2","area":"logico","difficulty":1,"prompt":"A Ana é mais alta do que a Rita. A Rita é mais alta do que o João. Quem é o mais baixo dos três?","grid":[],"options":["A Ana","A Rita","O João","Não é possível saber"],"answer":2,"explanation":"Ana > Rita > João, logo o João é o mais baixo."},
+    {"id":"numerico-2","area":"numerico","difficulty":1,"prompt":"Qual é o número que continua a sequência?\n2, 6, 18, 54, ?","grid":[],"options":["108","162","148","216"],"answer":1,"explanation":"Cada termo é o anterior a multiplicar por 3: 54 × 3 = 162."},
+    {"id":"verbal-2","area":"verbal","difficulty":1,"prompt":"Qual das palavras não pertence ao grupo?","grid":[],"options":["maçã","pera","laranja","cenoura","ameixa"],"answer":3,"explanation":"Todas são frutos, exceto a cenoura, que é uma raiz (legume)."},
+    {"id":"padroes-2","area":"padroes","difficulty":1,"prompt":"Observa como muda a quantidade de símbolos em cada linha. O que falta no lugar do \"?\"?","grid":["●","●●","●●●","■","■■","■■■","▲","▲▲","?"],"options":["▲▲","▲▲▲","△△△","■■■"],"answer":1,"explanation":"Cada linha usa um único símbolo, e a quantidade aumenta de 1 para 3 da esquerda para a direita."},
+    {"id":"logico-3","area":"logico","difficulty":1,"prompt":"Num código, GATO escreve-se HBUP. Usando o mesmo código, como se escreve SAPO?","grid":[],"options":["TBQP","RZON","TBPQ","UCRQ"],"answer":0,"explanation":"Cada letra é trocada pela letra seguinte do alfabeto (S→T, A→B, P→Q, O→P)."},
+    {"id":"numerico-3","area":"numerico","difficulty":1,"prompt":"Se 4 cadernos custam 6 €, quanto custam 10 cadernos iguais?","grid":[],"options":["15 €","12 €","14 €","18 €"],"answer":0,"explanation":"Cada caderno custa 1,50 €, logo 10 custam 15 €."},
+    {"id":"logico-4","area":"logico","difficulty":2,"prompt":"Qual é a letra que continua a sequência? B, E, I, N, ?","grid":[],"options":["R","S","T","U","V"],"answer":2,"explanation":"Os saltos aumentam um de cada vez: +3, +4, +5, +6 (N + 6 = T)."},
+    {"id":"numerico-4","area":"numerico","difficulty":2,"prompt":"Qual é o número que continua a sequência?\n2, 5, 10, 17, 26, ?","grid":[],"options":["35","36","37","39"],"answer":2,"explanation":"Os termos são n² + 1 (1²+1, 2²+1, ...): 6² + 1 = 37."},
+    {"id":"verbal-3","area":"verbal","difficulty":2,"prompt":"Escolhe o sinónimo de «efémero».","grid":[],"options":["frágil","passageiro","duradouro","discreto"],"answer":1,"explanation":"Efémero quer dizer que dura pouco, ou seja, passageiro."},
+    {"id":"padroes-3","area":"padroes","difficulty":2,"prompt":"Repara nas formas de cada linha e no preenchimento de cada coluna. Que símbolo completa a matriz?","grid":["●","□","▲","■","△","●","▲","○","?"],"options":["▲","□","●","■"],"answer":3,"explanation":"Cada linha tem um círculo, um quadrado e um triângulo, e só a coluna do meio tem símbolos vazios: falta um quadrado preenchido."},
+    {"id":"logico-5","area":"logico","difficulty":2,"prompt":"Nenhum zorp é verde. Todos os blins são verdes. Qual destas afirmações é obrigatoriamente verdadeira?","grid":[],"options":["Alguns zorps são blins","Nenhum blin é zorp","Todos os seres verdes são blins","Alguns blins não são verdes"],"answer":1,"explanation":"Se todo o blin é verde e nenhum zorp é verde, então nenhum blin pode ser zorp."},
+    {"id":"numerico-5","area":"numerico","difficulty":2,"prompt":"Qual é o número que continua a sequência?\n5, 10, 8, 16, 14, 28, ?","grid":[],"options":["30","56","24","26"],"answer":3,"explanation":"Alterna multiplicar por 2 e subtrair 2: 28 − 2 = 26."},
+    {"id":"verbal-4","area":"verbal","difficulty":2,"prompt":"Escolhe o antónimo de «prolixo».","grid":[],"options":["confuso","extenso","claro","lento","conciso"],"answer":4,"explanation":"Prolixo é quem usa palavras a mais; o contrário é conciso."},
+    {"id":"padroes-4","area":"padroes","difficulty":2,"prompt":"Tens de ter em conta duas regras ao mesmo tempo: a direção das setas e a quantidade. O que substitui o \"?\"?","grid":["↑","→→","↓↓↓","→","↓↓","←←←","↓","←←","?"],"options":["↑↑↑","←←←","↑↑","→→→","↓↓↓"],"answer":0,"explanation":"Ao longo da linha, a seta roda 90° no sentido dos ponteiros do relógio e a quantidade é igual ao número da coluna (1, 2, 3)."},
+    {"id":"logico-6","area":"logico","difficulty":2,"prompt":"Numa corrida, o Bruno chegou antes da Carla. A Diana chegou depois da Carla. O Eduardo chegou antes do Bruno. Quem chegou em terceiro lugar?","grid":[],"options":["O Bruno","A Diana","O Eduardo","A Carla"],"answer":3,"explanation":"A ordem de chegada é Eduardo, Bruno, Carla, Diana."},
+    {"id":"numerico-6","area":"numerico","difficulty":2,"prompt":"Uma torneira enche um tanque em 6 horas e outra enche o mesmo tanque em 3 horas. Se abrires as duas ao mesmo tempo, quanto tempo demora a encher o tanque vazio?","grid":[],"options":["4 h 30 min","2 h","3 h","1 h 30 min","4 h"],"answer":1,"explanation":"Por hora enchem 1/6 + 1/3 = 1/2 do tanque, por isso demoram 2 horas."},
+    {"id":"verbal-5","area":"verbal","difficulty":2,"prompt":"Mapa está para território como partitura está para…","grid":[],"options":["música","maestro","pauta","orquestra"],"answer":0,"explanation":"O mapa é a representação escrita do território, tal como a partitura é a representação escrita da música."},
+    {"id":"padroes-5","area":"padroes","difficulty":2,"prompt":"Em cada linha, a terceira célula depende das duas primeiras. O que falta no lugar do \"?\"?","grid":["★","★","★★","◆","◆◆","◆◆◆","●●","●","?"],"options":["●","○○○","●●●","●●"],"answer":2,"explanation":"Em cada linha, o número de símbolos da terceira célula é a soma dos números das duas primeiras (2 + 1 = 3)."},
+    {"id":"logico-7","area":"logico","difficulty":3,"prompt":"Num código, LIVRO escreve-se PSWJM. Usando o mesmo código, como se escreve MESA?","grid":[],"options":["NFTB","LDRZ","BTEN","ATFN","BTFN"],"answer":4,"explanation":"A palavra é escrita ao contrário (ASEM) e cada letra avança uma posição (BTFN)."},
+    {"id":"numerico-7","area":"numerico","difficulty":3,"prompt":"Qual é o número que continua a sequência?\n1, 2, 6, 15, 31, ?","grid":[],"options":["56","47","52","63"],"answer":0,"explanation":"As diferenças são quadrados (1, 4, 9, 16), logo a seguinte é 25: 31 + 25 = 56."},
+    {"id":"verbal-6","area":"verbal","difficulty":3,"prompt":"Qual das palavras não pertence ao grupo?","grid":[],"options":["homologar","revogar","ratificar","confirmar","aprovar"],"answer":1,"explanation":"Todas querem dizer validar ou aprovar oficialmente, exceto revogar, que quer dizer anular."},
+    {"id":"padroes-6","area":"padroes","difficulty":3,"prompt":"Há duas regras a combinar: a forma e a quantidade. Olha para as linhas e para as colunas. O que falta no lugar do \"?\"?","grid":["●","■■","▲▲▲","■■■","▲","●●","▲▲","●●●","?"],"options":["■■","▲","■","●●","■■■"],"answer":2,"explanation":"Cada linha e cada coluna têm um círculo, um quadrado e um triângulo, e as quantidades 1, 2 e 3 uma vez cada: falta um quadrado sozinho."},
+    {"id":"logico-8","area":"logico","difficulty":3,"prompt":"Entre o Rui, a Sara e o Tiago, exatamente um mente e os outros dois dizem a verdade. O Rui diz: \"A Sara mente.\" A Sara diz: \"Eu não minto.\" O Tiago diz: \"O Rui diz a verdade.\" Quem mente?","grid":[],"options":["A Sara","O Rui","O Tiago","Não é possível determinar"],"answer":0,"explanation":"Só supondo que a Sara mente se obtém exatamente um mentiroso; as outras hipóteses dão dois."},
+    {"id":"numerico-8","area":"numerico","difficulty":3,"prompt":"Um artigo custa 50 €. O preço sobe 20% e, depois, o novo preço desce 25%. Qual é o preço final?","grid":[],"options":["50 €","47,50 €","48 €","42,50 €","45 €"],"answer":4,"explanation":"50 × 1,20 = 60 e 60 × 0,75 = 45 €; as percentagens aplicam-se sobre valores diferentes."},
+    {"id":"verbal-7","area":"verbal","difficulty":3,"prompt":"Ébrio está para sóbrio como pródigo está para…","grid":[],"options":["generoso","perdulário","avarento","rico","humilde"],"answer":2,"explanation":"Os dois pares são antónimos: o contrário de pródigo (quem gasta sem medida) é avarento."},
+    {"id":"padroes-7","area":"padroes","difficulty":3,"prompt":"A rotação das setas não é igual em todas as linhas, e a quantidade também conta. O que substitui o \"?\"?","grid":["↑","→→","↓↓↓","→","←←","→→→","↓","→→","?"],"options":["↓↓↓","↑↑↑","←←←","→→→","↑↑"],"answer":1,"explanation":"A seta roda 90° por passo na linha 1, 180° na linha 2 e 270° (90° no sentido contrário aos ponteiros) na linha 3, e a quantidade é igual ao número da coluna."}
+  ];
+
   var homeEl = document.getElementById("home");
   var introEl = document.getElementById("intro");
   var introBfEl = document.getElementById("intro-bf");
@@ -724,6 +897,9 @@
     resultEl.hidden = true;
     subresultEl.hidden = true;
     resultBfEl.hidden = true;
+    document.getElementById("intro-iq").hidden = true;
+    document.getElementById("quiz-iq").hidden = true;
+    document.getElementById("result-iq").hidden = true;
   }
 
   function startQuiz(items, heading, onDone) {
@@ -761,6 +937,8 @@
   function resetAll() {
     current = null;
     lastMainOrder = null;
+    stopIqTimer();
+    iq = null;
     hideAllSections();
     homeEl.hidden = false;
   }
@@ -931,5 +1109,206 @@
       profilesEl.appendChild(card);
     });
   }
+
+  /* ---------- Teste de raciocínio (Q.I) ---------- */
+  var iq = null; // { answers:[], index, endAt, timer, timedOut }
+  var iqEls = {
+    intro: document.getElementById("intro-iq"),
+    quiz: document.getElementById("quiz-iq"),
+    result: document.getElementById("result-iq"),
+    progText: document.getElementById("iq-progress-text"),
+    progFill: document.getElementById("iq-progress-fill"),
+    timer: document.getElementById("iq-timer"),
+    area: document.getElementById("iq-area"),
+    prompt: document.getElementById("iq-prompt"),
+    grid: document.getElementById("iq-grid"),
+    options: document.getElementById("iq-options"),
+    back: document.getElementById("iq-back-btn"),
+    skip: document.getElementById("iq-skip-btn")
+  };
+  var LETTERS = ["A", "B", "C", "D", "E"];
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function stopIqTimer() {
+    if (iq && iq.timer) { clearInterval(iq.timer); iq.timer = null; }
+  }
+
+  function tickIq() {
+    var left = Math.max(0, Math.round((iq.endAt - Date.now()) / 1000));
+    var m = Math.floor(left / 60), s = left % 60;
+    iqEls.timer.textContent = m + ":" + (s < 10 ? "0" : "") + s;
+    iqEls.timer.classList.toggle("low", left <= 120);
+    if (left === 0) { iq.timedOut = true; finishIq(); }
+  }
+
+  function renderIq() {
+    var q = QUESTIONS_IQ[iq.index];
+    var total = QUESTIONS_IQ.length;
+    var answered = iq.answers.filter(function (a) { return a !== null; }).length;
+    iqEls.progText.textContent = "Pergunta " + (iq.index + 1) + " de " + total + " · " + answered + " respondidas";
+    iqEls.progFill.style.width = Math.round((answered / total) * 100) + "%";
+    var area = AREAS_IQ[q.area];
+    iqEls.area.textContent = area.name;
+    iqEls.area.style.color = area.color;
+    iqEls.prompt.textContent = q.prompt;
+
+    var hasGrid = q.grid && q.grid.length === 9;
+    iqEls.grid.hidden = !hasGrid;
+    iqEls.grid.innerHTML = hasGrid ? q.grid.map(function (c) {
+      return c === "?" ? '<span class="ask">?</span>' : "<span>" + escapeHtml(c) + "</span>";
+    }).join("") : "";
+
+    iqEls.options.className = "iq-options" + (hasGrid ? " sym" : "");
+    iqEls.options.innerHTML = q.options.map(function (o, i) {
+      return '<button data-i="' + i + '"' + (iq.answers[iq.index] === i ? ' class="chosen"' : "") + '>' +
+        '<span class="letter">' + LETTERS[i] + '</span><span>' + escapeHtml(o) + '</span></button>';
+    }).join("");
+
+    iqEls.back.style.visibility = iq.index === 0 ? "hidden" : "visible";
+    iqEls.skip.textContent = iq.index === total - 1 ? "Ver por responder" : "Saltar";
+  }
+
+  function nextUnanswered(from) {
+    var n = QUESTIONS_IQ.length;
+    for (var k = 1; k <= n; k++) {
+      var i = (from + k) % n;
+      if (iq.answers[i] === null) return i;
+    }
+    return -1;
+  }
+
+  function advanceIq() {
+    if (iq.index < QUESTIONS_IQ.length - 1) { iq.index++; renderIq(); return; }
+    var i = nextUnanswered(iq.index);
+    if (i === -1) { finishIq(); } else { iq.index = i; renderIq(); }
+  }
+
+  iqEls.options.addEventListener("click", function (e) {
+    var btn = e.target.closest("button");
+    if (!btn || !iq) return;
+    iq.answers[iq.index] = Number(btn.dataset.i);
+    renderIq();
+    setTimeout(function () { if (iq && !iqEls.quiz.hidden) advanceIq(); }, 200);
+  });
+  iqEls.back.addEventListener("click", function () {
+    if (iq && iq.index > 0) { iq.index--; renderIq(); }
+  });
+  iqEls.skip.addEventListener("click", function () {
+    if (!iq) return;
+    if (iq.index < QUESTIONS_IQ.length - 1) { iq.index++; renderIq(); return; }
+    var i = nextUnanswered(iq.index);
+    if (i !== -1) { iq.index = i; renderIq(); }
+  });
+  document.getElementById("iq-finish-btn").addEventListener("click", function () {
+    if (!iq) return;
+    var missing = iq.answers.filter(function (a) { return a === null; }).length;
+    if (missing && !confirm("Ainda tens " + missing + " pergunta(s) por responder. Terminar mesmo assim?")) return;
+    finishIq();
+  });
+
+  function startIq() {
+    iq = { answers: new Array(QUESTIONS_IQ.length).fill(null), index: 0, endAt: Date.now() + IQ_TIME_SEC * 1000, timer: null, timedOut: false };
+    hideAllSections();
+    iqEls.quiz.hidden = false;
+    renderIq();
+    tickIq();
+    iq.timer = setInterval(tickIq, 1000);
+  }
+
+  // Estimativa grosseira: assume média 17/30 e desvio-padrão 5 acertos (não aferido).
+  function iqBand(correct) {
+    var est = 100 + 15 * (correct - 17) / 5;
+    var lo = Math.max(70, Math.round(est - 7));
+    var hi = Math.min(145, Math.round(est + 7));
+    if (hi <= lo) hi = lo + 5;
+    var level = est >= 130 ? "Muito acima da média" :
+                est >= 115 ? "Acima da média" :
+                est >= 105 ? "Média alta" :
+                est >= 95  ? "Na média" :
+                est >= 85  ? "Média baixa" : "Abaixo da média";
+    return { lo: lo, hi: hi, level: level, capLo: est - 7 < 70, capHi: est + 7 > 145 };
+  }
+
+  function finishIq() {
+    if (!iq) return;
+    stopIqTimer();
+    var answers = iq.answers, timedOut = iq.timedOut;
+    var usedSec = Math.min(IQ_TIME_SEC, Math.round((Date.now() - (iq.endAt - IQ_TIME_SEC * 1000)) / 1000));
+    iq = null;
+
+    var total = QUESTIONS_IQ.length, correct = 0, byArea = {};
+    QUESTIONS_IQ.forEach(function (q, i) {
+      var a = byArea[q.area] || (byArea[q.area] = { ok: 0, n: 0 });
+      a.n++;
+      if (answers[i] === q.answer) { a.ok++; correct++; }
+    });
+    var answered = answers.filter(function (a) { return a !== null; }).length;
+
+    hideAllSections();
+    iqEls.result.hidden = false;
+    window.scrollTo(0, 0);
+
+    document.getElementById("iq-score").textContent = correct + " / " + total;
+    var mm = Math.floor(usedSec / 60), ss = usedSec % 60;
+    document.getElementById("iq-sub").textContent =
+      (timedOut ? "O tempo acabou. " : "Terminaste em " + mm + " min " + ss + " s. ") +
+      "Respondeste a " + answered + " de " + total + " perguntas.";
+    var band = iqBand(correct);
+    document.getElementById("iq-band-range").textContent =
+      (band.capLo ? "≤ " + band.hi : band.capHi ? "≥ " + band.lo : band.lo + "–" + band.hi);
+    document.getElementById("iq-band-level").textContent = band.level;
+
+    var keys = Object.keys(AREAS_IQ);
+    var pct = {};
+    keys.forEach(function (k) { pct[k] = byArea[k] ? Math.round((byArea[k].ok / byArea[k].n) * 100) : 0; });
+    var barsEl = document.getElementById("iq-bars");
+    barsEl.innerHTML = keys.map(function (k) {
+      var a = byArea[k] || { ok: 0, n: 0 };
+      return '<div class="bar-row"><span class="bar-label">' + AREAS_IQ[k].name + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="width:' + pct[k] + '%; background:' + AREAS_IQ[k].color + '"></span></span>' +
+        '<span class="bar-pct" style="width:48px;">' + a.ok + '/' + a.n + '</span></div>';
+    }).join("");
+
+    var maxP = Math.max.apply(null, keys.map(function (k) { return pct[k]; }));
+    var minP = Math.min.apply(null, keys.map(function (k) { return pct[k]; }));
+    function describe(list) {
+      var parts = list.map(function (k) { return AREAS_IQ[k].label + " (" + AREAS_IQ[k].desc + ")"; });
+      return parts.length > 1 ? parts.slice(0, -1).join(", ") + " e " + parts[parts.length - 1] : parts[0];
+    }
+    var bestList = keys.filter(function (k) { return pct[k] === maxP; });
+    var worstList = keys.filter(function (k) { return pct[k] === minP; });
+    document.getElementById("iq-strength").textContent = maxP === minP
+      ? "Tiveste um desempenho equilibrado nas quatro áreas."
+      : (bestList.length > 1 ? "Os teus pontos fortes são " : "O teu ponto forte é ") + describe(bestList) + ". " +
+        (worstList.length > 1 ? "As áreas com mais margem para treinar são " : "A área com mais margem para treinar é ") + describe(worstList) + ".";
+
+    document.getElementById("iq-review").innerHTML = QUESTIONS_IQ.map(function (q, i) {
+      var a = answers[i], ok = a === q.answer;
+      var mine = a === null ? "sem resposta" : LETTERS[a] + ") " + escapeHtml(q.options[a]);
+      var gridTxt = q.grid && q.grid.length === 9
+        ? " [" + q.grid.slice(0, 3).join(" ") + " | " + q.grid.slice(3, 6).join(" ") + " | " + q.grid.slice(6).join(" ") + "]" : "";
+      return '<li><span class="mark ' + (ok ? "ok" : "bad") + '">' + (ok ? "✓" : "✗") + '</span>' +
+        '<b>' + (i + 1) + '. ' + escapeHtml(q.prompt) + escapeHtml(gridTxt) + '</b><br>' +
+        'A tua resposta: ' + mine + ' · Correta: ' + LETTERS[q.answer] + ') ' + escapeHtml(q.options[q.answer]) + '<br>' +
+        escapeHtml(q.explanation) + '</li>';
+    }).join("");
+  }
+
+  document.getElementById("goto-iq-btn").addEventListener("click", function () {
+    hideAllSections();
+    iqEls.intro.hidden = false;
+  });
+  document.getElementById("start-iq-btn").addEventListener("click", startIq);
+  document.getElementById("home-btn-iq").addEventListener("click", resetAll);
+  document.getElementById("iq-restart-btn").addEventListener("click", function () {
+    if (confirm("Recomeçar perde as respostas que já deste. Continuar?")) resetAll();
+  });
+  document.getElementById("restart-btn-iq").addEventListener("click", function () { resetAll(); hideAllSections(); iqEls.intro.hidden = false; });
+  document.getElementById("home-btn-iqresult").addEventListener("click", resetAll);
 })();
 </script>
